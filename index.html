@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SocialPulse Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>SocialPulse Dashboard</h1>
+    <nav>
+      <button class="nav-tab active" data-view="posts-view">Posts</button>
+      <button class="nav-tab" data-view="users-view">Users</button>
+      <button class="nav-tab" data-view="todos-view">Todos</button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="loader" class="hidden">Loading...</div>
+    <div id="error-message" class="hidden"></div>
+
+    <section id="posts-view" class="view">
+      <div class="filter-bar">
+        <input type="text" id="search-input" placeholder="Search posts by title...">
+        <select id="author-filter">
+          <option value="all">All Users</option>
+        </select>
+        <button id="clear-btn">Clear Filters</button>
+      </div>
+      <p id="no-results" class="hidden">No Results Found</p>
+      <div id="posts-grid" class="grid"></div>
+    </section>
+
+    <section id="users-view" class="view hidden">
+      <div id="users-grid" class="grid"></div>
+    </section>
+
+    <section id="profile-view" class="view hidden">
+      <button id="profile-back-btn">Back</button>
+      <div id="profile-info"></div>
+      <h3>Posts by this user</h3>
+      <div id="profile-posts"></div>
+    </section>
+
+    <section id="details-view" class="view hidden">
+      <button id="details-back-btn">Back</button>
+      <div id="post-detail"></div>
+      <h3>Comments</h3>
+      <div id="comments-list"></div>
+    </section>
+
+    <section id="todos-view" class="view hidden">
+      <div class="stats">
+        <div>Total: <span id="total-count">0</span></div>
+        <div>Completed: <span id="completed-count">0</span></div>
+        <div>Pending: <span id="pending-count">0</span></div>
+      </div>
+      <div class="todo-filters">
+        <button class="todo-filter active" data-filter="all">All</button>
+        <button class="todo-filter" data-filter="completed">Completed</button>
+        <button class="todo-filter" data-filter="pending">Pending</button>
+      </div>
+      <div id="todos-list"></div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/posts.js"></script>
+  <script src="js/users.js"></script>
+  <script src="js/todos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
